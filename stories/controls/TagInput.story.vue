@@ -3,7 +3,8 @@ import { reactive } from 'vue'
 import { VxField, VxTagInput } from '../../src'
 import StoryFrame from '../StoryFrame.vue'
 
-const f = reactive({ tags: ['doom', 'speedrun'], words: ['spoiler', 'bitly.com'], ids: [] as string[], off: ['doom'] })
+const f = reactive({ tags: ['doom', 'speedrun'], words: ['spoiler', 'bitly.com'], ids: [] as string[], off: ['doom'], patterns: ['/^fi{3,}sh$/', '/(a+)+$/'] })
+const patternProblems = { '/(a+)+$/': 'A repeat inside a repeat can freeze the page.' }
 const tags = [
   { value: 'doom', label: 'Doom', color: '#e5484d', hint: '48 VODs' },
   { value: 'doom-2', label: 'Doom II', color: '#e5484d', hint: '12 VODs' },
@@ -42,6 +43,16 @@ const numeric = (v: string) => (/^\d+$/.test(v) ? null : 'A Twitch user id is di
             <VxTagInput :id="id" v-model="f.ids" allow-new :validate="numeric" :max="3" placeholder="Add an id" />
           </VxField>
           <code class="story-note">{{ f.words }} {{ f.ids }}</code>
+        </div>
+      </StoryFrame>
+    </Variant>
+    <Variant title="Commas kept in values">
+      <StoryFrame height="320px">
+        <div class="story-col">
+          <VxField v-slot="{ id }" label="Filter patterns" help="Enter adds one, so a comma stays in the value; pasted lines add one each. A value with a problem is marked.">
+            <VxTagInput :id="id" v-model="f.patterns" allow-new :comma-splits="false" :problems="patternProblems" placeholder="Add a pattern" />
+          </VxField>
+          <code class="story-note">{{ f.patterns }}</code>
         </div>
       </StoryFrame>
     </Variant>

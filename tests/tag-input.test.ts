@@ -209,4 +209,60 @@ describe('VxTagInput', () => {
     await nextTick()
     expect(model(w)).toEqual(['randomizer'])
   })
+
+  describe('pasting lines, and commas kept in values (comma-splits off)', () => {
+    it('keeps a comma as part of the value, and only Enter adds it', async () => {
+      const w = make({ allowNew: true, commaSplits: false })
+      const input = w.get('input')
+      await input.setValue('/^fi{3,}sh$/')
+      await input.trigger('keydown', { key: ',' })
+      expect(model(w)).toEqual([])
+      expect((input.element as HTMLInputElement).value).toBe('/^fi{3,}sh$/')
+      await input.trigger('keydown', { key: 'Enter' })
+      expect(model(w)).toEqual(['/^fi{3,}sh$/'])
+    })
+
+    it('adds one value for each pasted line', async () => {
+      const w = make({ allowNew: true, commaSplits: false })
+      const paste = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'one\r\n/a,b/\n\ntwo' } })
+      w.get('input').element.dispatchEvent(paste)
+      await nextTick()
+      expect(paste.defaultPrevented).toBe(true)
+      expect(model(w)).toEqual(['one', '/a,b/', 'two'])
+    })
+
+    it('leaves a one-line paste to the input', async () => {
+      const w = make({ allowNew: true, commaSplits: false })
+      const paste = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'a, b' } })
+      w.get('input').element.dispatchEvent(paste)
+      expect(paste.defaultPrevented).toBe(false)
+    })
+
+    it('splits pasted lines too when commas split (the default), each line also at its commas', async () => {
+      const w = make({ allowNew: true })
+      const paste = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'one, two\nthree\r\nfour' } })
+      w.get('input').element.dispatchEvent(paste)
+      await nextTick()
+      expect(paste.defaultPrevented).toBe(true)
+      expect(model(w)).toEqual(['one', 'two', 'three', 'four'])
+    })
+
+    it('still splits on commas by default', async () => {
+      const w = make({ allowNew: true })
+      await w.get('input').setValue('a, b, c')
+      expect(model(w)).toEqual(['a', 'b'])
+    })
+  })
+
+  it('marks a value with a problem: bad chip, the reason on hover and for screen readers', async () => {
+    const w = make({ modelValue: ['ok', 'broken'], problems: { broken: 'Not a valid pattern.' } })
+    const chips = w.findAll('.vx-tag')
+    expect(chips[0]!.classes()).not.toContain('is-bad')
+    expect(chips[1]!.classes()).toContain('is-bad')
+    expect(chips[1]!.attributes('title')).toBe('Not a valid pattern.')
+    expect(chips[1]!.find('.vx-sr-only').text()).toBe('(Not a valid pattern.)')
+  })
 })
