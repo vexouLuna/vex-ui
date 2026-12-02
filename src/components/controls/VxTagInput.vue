@@ -168,12 +168,13 @@ function onKey(e: KeyboardEvent) {
   }
 }
 
-/** With commas kept in values, a pasted list is one value per line (a single-line input would join the lines). */
+/** A pasted list adds one value per line (a single-line input would join the lines), each also cut at commas unless `commaSplits` is off. */
 function onPaste(e: ClipboardEvent) {
   const pasted = e.clipboardData?.getData('text') ?? ''
-  if (!props.allowNew || props.commaSplits || !/[\r\n]/.test(pasted)) return
+  if (!props.allowNew || !/[\r\n]/.test(pasted)) return
   e.preventDefault()
-  add(...pasted.split(/\r\n|\r|\n/))
+  const lines = pasted.split(/\r\n|\r|\n/)
+  add(...(props.commaSplits ? lines.flatMap((l) => l.split(',')) : lines))
 }
 
 function focusBox(e: MouseEvent) {

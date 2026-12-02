@@ -210,7 +210,7 @@ describe('VxTagInput', () => {
     expect(model(w)).toEqual(['randomizer'])
   })
 
-  describe('with commas kept in values (comma-splits off)', () => {
+  describe('pasting lines, and commas kept in values (comma-splits off)', () => {
     it('keeps a comma as part of the value, and only Enter adds it', async () => {
       const w = make({ allowNew: true, commaSplits: false })
       const input = w.get('input')
@@ -238,6 +238,16 @@ describe('VxTagInput', () => {
       Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'a, b' } })
       w.get('input').element.dispatchEvent(paste)
       expect(paste.defaultPrevented).toBe(false)
+    })
+
+    it('splits pasted lines too when commas split (the default), each line also at its commas', async () => {
+      const w = make({ allowNew: true })
+      const paste = new Event('paste', { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, 'clipboardData', { value: { getData: () => 'one, two\nthree\r\nfour' } })
+      w.get('input').element.dispatchEvent(paste)
+      await nextTick()
+      expect(paste.defaultPrevented).toBe(true)
+      expect(model(w)).toEqual(['one', 'two', 'three', 'four'])
     })
 
     it('still splits on commas by default', async () => {
