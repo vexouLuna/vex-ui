@@ -18,6 +18,9 @@ export const VX_ICONS = {
   up: '<path d="M6 15l6-6 6 6"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
   back: '<path d="M15 5.5L8.5 12l6.5 6.5"/>',
+  heart: '<path d="M12 20C6.5 15.8 3.5 12.8 3.5 9.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.5 1.8c0 3.6-3 6.6-8.5 10.8z"/>',
+  // The same heart, its outline kept, so liking never changes its size.
+  'heart-full': '<path style="fill: currentColor" d="M12 20C6.5 15.8 3.5 12.8 3.5 9.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.5 1.8c0 3.6-3 6.6-8.5 10.8z"/>',
 } as const
 
 export type VxIconName = keyof typeof VX_ICONS
