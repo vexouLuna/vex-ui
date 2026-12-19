@@ -31,7 +31,7 @@ export const SITES = [
   // the shop. Keeki blue, the same accent as the site itself.
   { id: 'keekivods', host: 'keekivods.vexoul.net', what: "keeki_dechu's past broadcasts", href: 'https://keekivods.vexoul.net', accent: '#539cc1', external: true },
   // The cat pictures. The id says what it is, not where, so the address can change. Toe-bean pink.
-  { id: 'cats', host: 'felons.vexoul.net', what: 'cat pictures', href: 'https://felons.vexoul.net', accent: '#ffa8c8', hidden: true },
+  { id: 'cats', host: 'felons.vexoul.net', what: 'cat pictures', href: 'https://felons.vexoul.net', accent: '#ffa8c8', repo: 'vexouLuna/vex-felons' },
 ] as const satisfies readonly SiteInfo[]
 
 type Site = (typeof SITES)[number]

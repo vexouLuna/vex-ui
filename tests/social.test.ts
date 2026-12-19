@@ -11,6 +11,7 @@ import { createSocial, SocialError, type LikeState } from '../src/social'
 const ME = { id: '1', login: 'vex', display_name: 'Vex', avatar: null, color: null, csrf: 'new' }
 const wire = (id: number, body = `c${id}`, can_delete = false) => ({
   id,
+  item: '1',
   user: { id: '2', login: 'bob', display_name: 'Bob', avatar: null, color: '#0000FF' },
   body,
   created_at: '2026-12-19T12:00:00Z',
@@ -171,6 +172,22 @@ describe('VxComments', () => {
     await flushPromises()
     expect(w.findAll('.vx-comment')).toHaveLength(2)
     expect(w.emitted('removed')).toEqual([[1]])
+  })
+
+  it('lists the whole site without a box to write in', async () => {
+    const s = service({
+      'GET /v2/me': () => json(200, ME),
+      'GET /v2/comments/cats?limit=50': () => json(200, { items: [wire(1)], next_cursor: null }),
+    })
+    const w = mount(VxComments, {
+      props: { social: s.social },
+      slots: { actions: ({ comment }) => `on ${comment.item}` },
+      global: { provide: { [ACCOUNT_KEY as symbol]: s.account } },
+    })
+    await s.account.refresh()
+    await flushPromises()
+    expect(w.find('form').exists()).toBe(false)
+    expect(w.find('.vx-comment-actions').text()).toContain('on 1')
   })
 
   it('shows a failed load with a way to try again', async () => {

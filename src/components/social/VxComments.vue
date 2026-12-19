@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // The comments on one item: a box to write in (or a sign-in button), then the comments, newest first.
 //   <VxComments :social="social" item="42" @added="n++" @removed="n--" />
+// Without `item`: every comment on the site, for a moderator, with no box. `#actions="{ comment }"` adds to a comment's
+// own buttons.
 // `social` comes from createSocial() in `@vex/ui/social`; who is signed in from the installed Account.
 import { computed, ref, watch } from 'vue'
 import { useAccount } from '../../account'
@@ -16,7 +18,7 @@ import VxLoadState from '../feedback/VxLoadState.vue'
 import VxConfirm from '../overlays/VxConfirm.vue'
 import VxLikeButton from './VxLikeButton.vue'
 
-const props = defineProps<{ social: Social; item: string }>()
+const props = defineProps<{ social: Social; item?: string }>()
 const emit = defineEmits<{ added: [comment: SocialComment]; removed: [id: number] }>()
 
 const account = useAccount()
@@ -36,7 +38,7 @@ async function load(more = false) {
   loadingMore.value = more
   error.value = null
   try {
-    const page = await props.social.comments(props.item, more ? cursor.value : null, own.signal)
+    const page = await props.social.comments(props.item ?? null, more ? cursor.value : null, own.signal)
     if (own.signal.aborted) return
     // One posted since the last page was read is here already.
     const known = new Set(more ? items.value.map((c) => c.id) : [])
@@ -60,8 +62,8 @@ const left = computed(() => COMMENT_MAX - [...draft.value.trim()].length) // cod
 const canSend = computed(() => draft.value.trim() !== '' && left.value >= 0)
 
 async function post() {
-  if (!canSend.value || sending.value) return
   const item = props.item
+  if (item === undefined || !canSend.value || sending.value) return
   sending.value = true
   try {
     const made = await props.social.comment(item, draft.value)
@@ -120,7 +122,7 @@ watch(
 
 <template>
   <div class="vx-comments">
-    <form v-if="account.user.value" class="vx-comment-form" @submit.prevent="post">
+    <form v-if="item !== undefined && account.user.value" class="vx-comment-form" @submit.prevent="post">
       <VxTextarea
         v-model="draft"
         :rows="2"
@@ -138,7 +140,7 @@ watch(
         <VxButton type="submit" variant="primary" :disabled="!canSend" :loading="sending">Post</VxButton>
       </div>
     </form>
-    <div v-else-if="account.enabled && account.ready.value" class="vx-comment-signin">
+    <div v-else-if="item !== undefined && account.enabled && account.ready.value" class="vx-comment-signin">
       <VxButton @click="account.signIn()">Sign in with Twitch to comment</VxButton>
     </div>
 
@@ -172,6 +174,7 @@ watch(
                 @update:model-value="update(i, $event as SocialComment)"
               />
               <VxButton v-if="c.canDelete" size="sm" variant="ghost" :aria-label="`Delete ${c.user.displayName}'s comment`" @click="ask(c)">Delete</VxButton>
+              <slot name="actions" :comment="c" />
             </div>
           </div>
         </li>

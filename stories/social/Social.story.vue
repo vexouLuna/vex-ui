@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { VxComments, VxFileDrop, VxLikeButton } from '../../src'
+import { VxButton, VxComments, VxFileDrop, VxLikeButton } from '../../src'
 import { SocialError, type Social, type SocialComment } from '../../src/social'
 import FakeAccount from '../chrome/FakeAccount.vue'
 import StoryFrame from '../StoryFrame.vue'
@@ -19,7 +19,7 @@ async function fail(): Promise<never> {
 
 const user = (id: string, displayName: string, color: string | null) => ({ id, login: displayName.toLowerCase(), displayName, avatar: null, color })
 const written = (id: number, who: SocialComment['user'], body: string, hours: number, likes = 0): SocialComment => ({
-  id, user: who, body, likes, liked: false, canDelete: who.id === '1', createdAt: new Date(Date.now() - hours * 3_600_000).toISOString(),
+  id, item: '1', user: who, body, likes, liked: false, canDelete: who.id === '1', createdAt: new Date(Date.now() - hours * 3_600_000).toISOString(),
 })
 /** A stand-in for createSocial(), keeping everything in memory. */
 function fake(items: SocialComment[]): Social {
@@ -67,6 +67,13 @@ const picked = ref('')
     </Variant>
     <Variant title="Comments: none yet">
       <StoryFrame site="cats"><FakeAccount><VxComments :social="none" item="1" /></FakeAccount></StoryFrame>
+    </Variant>
+    <Variant title="Comments: the whole site, moderating">
+      <StoryFrame site="cats">
+        <FakeAccount signed-in>
+          <VxComments :social="some"><template #actions><VxButton size="sm" variant="ghost">Block</VxButton></template></VxComments>
+        </FakeAccount>
+      </StoryFrame>
     </Variant>
     <Variant title="File drop">
       <StoryFrame site="cats">
