@@ -1,5 +1,11 @@
 # @vex/ui
 
+## 0.39.1
+
+### Patch Changes
+
+- 3de13e7: The cat pictures site's address is felons.vexoul.net.
+
 ## 0.39.0
 
 ### Minor Changes
