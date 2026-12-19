@@ -5,6 +5,7 @@
 ### Patch Changes
 
 - 3de13e7: The cat pictures site's address is felons.vexoul.net.
+- 63feba5: Dialogs, toasts and other overlays teleported to `<body>` show the site's accent instead of the default pale blue.
 
 ## 0.39.0
 
