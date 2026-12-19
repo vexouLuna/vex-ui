@@ -121,11 +121,12 @@ on another site shows up; the app's unmount (or `account.dispose()`) removes tha
 | group | components |
 |---|---|
 | chrome | `VxSiteShell` `VxSiteHeader` `VxSiteFooter` `VxSiteSwitcher` `VxLockup` `VxAccountMenu` `VxAccount` `VxLink` |
-| controls | `VxButton` `VxInput` `VxField` `VxSelect` `VxStepper` `VxSwitch` `VxCheckbox` `VxRadioGroup` `VxSlider` `VxDateRange` `VxTabs` `VxSegmented` `VxPagination` `VxTagInput` `VxIcon` |
+| controls | `VxButton` `VxInput` `VxField` `VxSelect` `VxStepper` `VxSwitch` `VxCheckbox` `VxRadioGroup` `VxSlider` `VxDateRange` `VxTabs` `VxSegmented` `VxPagination` `VxTagInput` `VxIcon` `VxFileDrop` |
 | overlays | `VxPopover` `VxMenuItem` `VxMenuLabel` `VxMenuSeparator` `VxDialog` `VxToastHost` + `useToast()` `VxTooltip` |
 | feedback | `VxCallout` `VxProgress` `VxSpinner` `VxSkeleton` `VxEmptyState` |
 | data | `VxTable` `VxChip` `VxStatusDot` `VxUptimeBar` `VxAvatar` `VxKbd` |
 | media | `VxStarfield` `VxPosters` `VxChapterBar` `VxPlaceholder` |
+| social | `VxLikeButton` `VxComments` |
 
 - Tab titles: `syncDocumentTitle(router, 'vexoul.net')` in `main.ts` sets `document.title` to
   `"<page> · vexoul.net"` after each navigation, from the route's `meta: { title: 'OBS sources' }` (just the site on
@@ -133,6 +134,25 @@ on another site shows up; the app's unmount (or `account.dispose()`) removes tha
 
 Helpers are exported as well: `gameColor`, `twitchColor`, `pageRange`, `place` (popover placement), `stepValue`,
 `formatDuration`, and the seeded star generator.
+
+### Likes and comments (`@vex/ui/social`)
+
+vex-auth keeps the likes and comments of every site. A site names its items; its name must be some vex-auth client's
+`social_site`.
+
+```ts
+import { createSocial } from '@vex/ui/social'
+const social = createSocial(useAccount(), 'cats')
+const photo = ref(await social.item('42')) // { likes, liked, comments }
+```
+
+```vue
+<VxLikeButton v-model="photo" :send="(on) => social.like('42', on)" what="this photo" />
+<VxComments :social="social" item="42" @added="photo.comments++" @removed="photo.comments--" />
+```
+
+Anyone can like, signed in or not; `VxComments` offers the sign-in to write. A failed call throws a `SocialError`
+whose `message` can be shown as it is.
 
 ### Logic without the look (`@vex/ui/utils`)
 

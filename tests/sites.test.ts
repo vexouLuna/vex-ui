@@ -1,4 +1,6 @@
+import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import VxLockup from '../src/components/chrome/VxLockup.vue'
 import { SITES, ensureSiteAccents, siteAccentCss, siteInfo, switcherSites, type SiteInfo } from '../src/sites'
 
 describe('the site list', () => {
@@ -30,6 +32,11 @@ describe('the site list', () => {
 
   it('finds a site by id', () => {
     expect(siteInfo('vods').host).toBe('vods.vexoul.net')
+  })
+
+  it('names a site by its host, not its id', () => {
+    expect(mount(VxLockup, { props: { site: 'cats' } }).text()).toBe(siteInfo('cats').host)
+    expect(mount(VxLockup, { props: { site: 'root' } }).text()).toBe('vexoul.net')
   })
 
   it('has keekivods as an outside link, in the switcher', () => {

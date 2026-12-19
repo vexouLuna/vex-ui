@@ -14,6 +14,7 @@ export default defineConfig({
     { id: 'feedback', title: 'Feedback' },
     { id: 'data', title: 'Data' },
     { id: 'media', title: 'Media' },
+    { id: 'social', title: 'Likes and comments' },
   ] },
   vite: { server: { port: 6006 } },
 })

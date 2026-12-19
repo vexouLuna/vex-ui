@@ -8,7 +8,7 @@ withDefaults(defineProps<{ site: NetworkSiteId; net?: boolean }>(), { net: true 
 <template>
   <span class="vx-lockup">
     <template v-if="site !== 'root'"
-      ><span :class="siteInfo(site).accent ? `vx-accent-${site}` : 'vx-accent-muted'">{{ site }}</span
+      ><span :class="siteInfo(site).accent ? `vx-accent-${site}` : 'vx-accent-muted'">{{ siteInfo(site).host.replace('.vexoul.net', '') }}</span
       ><span class="vx-lockup-dot">.</span></template
     ><span>vexoul</span><span v-if="net" class="vx-lockup-tld">.net</span>
   </span>

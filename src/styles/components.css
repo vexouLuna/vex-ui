@@ -853,3 +853,36 @@ button.vx-chip:hover:not(.is-active) { color: var(--vx-ink); border-color: var(-
 .vx-chapterbar { display: flex; gap: 2px; height: 3px; overflow: hidden; }
 .vx-chapterbar > span { flex-basis: 0; min-width: 1px; background: var(--vx-c); }
 .vx-chapterbar > span.is-restricted { background: var(--vx-hatch); }
+
+/* ---------- File drop ---------- */
+.vx-drop {
+  position: relative; /* holds the visually hidden input, so focusing it doesn't scroll the page */
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 120px; padding: 20px 16px; text-align: center; cursor: pointer;
+  border: 1px dashed var(--vx-muted); border-radius: var(--vx-radius); background: var(--vx-hover-faint);
+}
+.vx-drop:hover { background: var(--vx-hover); }
+.vx-drop:focus-within:has(:focus-visible) { outline: 2px solid var(--vx-accent); outline-offset: 2px; }
+.vx-drop.is-over { border-color: var(--vx-accent); background: color-mix(in srgb, var(--vx-accent) 12%, transparent); }
+.vx-drop.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.vx-drop-label { font-size: var(--vx-text-lg); font-weight: 600; }
+.vx-drop-help { font-size: var(--vx-text-sm); color: var(--vx-muted); }
+
+/* ---------- Likes and comments ---------- */
+.vx-like { font-variant-numeric: tabular-nums; }
+.vx-like.is-liked, .vx-like.is-liked:hover { color: var(--vx-accent); }
+.vx-comments { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.vx-comment-form { display: flex; flex-direction: column; gap: 8px; }
+.vx-comment-send { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.vx-comment-left { font-family: var(--vx-font-mono); font-size: var(--vx-text-xs); color: var(--vx-muted); }
+.vx-comment-left.is-over { color: var(--vx-bad); }
+.vx-comment-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.vx-comment { display: flex; gap: 10px; }
+.vx-comment-main { flex: 1; min-width: 0; }
+.vx-comment-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+.vx-comment-name { font-weight: 600; font-size: var(--vx-text-lg); text-decoration: none; overflow-wrap: anywhere; }
+.vx-comment-name:hover { text-decoration: underline; }
+.vx-comment-head time { font-family: var(--vx-font-mono); font-size: var(--vx-text-xs); color: var(--vx-muted); }
+.vx-comment-body { margin: 2px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The heart lines up with the text above it: the button's own padding hangs outside. */
+.vx-comment-actions { display: flex; gap: 4px; margin-left: -9px; }

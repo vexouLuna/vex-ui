@@ -4,7 +4,7 @@
 // home page (where "home" goes nowhere) the whole button opens it. Other sites open in a new tab; the ↗ still marks
 // the off-network ones (the shop).
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
-import { switcherSites } from '../../sites'
+import { siteInfo, switcherSites } from '../../sites'
 import type { SiteId } from '../../types'
 import VxPopover from '../overlays/VxPopover.vue'
 import VxMenuItem from '../overlays/VxMenuItem.vue'
@@ -44,7 +44,7 @@ const linksHome = computed(() => props.brand && strip(path.value) !== strip(prop
   <VxPopover :prefer="up ? 'up' : 'down'" width="290px">
     <template #trigger="{ toggle, open }">
       <span v-if="linksHome" class="vx-switcher-split" :class="{ 'is-open': open }">
-        <VxLink :to="home" class="vx-switcher-trigger is-brand vx-switcher-home" :aria-label="`${current === 'root' ? 'vexoul.net' : current + '.vexoul.net'} home`">
+        <VxLink :to="home" class="vx-switcher-trigger is-brand vx-switcher-home" :aria-label="`${siteInfo(current).host} home`">
           <slot name="mark"><VxMark class="vx-switcher-mark" :size="22" /></slot>
           <VxLockup :site="current" />
         </VxLink>

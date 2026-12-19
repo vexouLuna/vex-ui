@@ -26,6 +26,10 @@
       "types": "./dist/types/account.d.ts",
       "import": "./dist/account.js"
     },
+    "./social": {
+      "types": "./dist/types/social.d.ts",
+      "import": "./dist/social.js"
+    },
     "./utils": {
       "types": "./dist/types/utils.d.ts",
       "import": "./dist/utils.js"

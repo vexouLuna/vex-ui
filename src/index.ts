@@ -38,6 +38,7 @@ export { default as VxSegmented } from './components/controls/VxSegmented.vue'
 export { default as VxPagination } from './components/controls/VxPagination.vue'
 export { default as VxTagInput } from './components/controls/VxTagInput.vue'
 export { default as VxIcon } from './components/controls/VxIcon.vue'
+export { default as VxFileDrop } from './components/controls/VxFileDrop.vue'
 
 // Overlays
 export { default as VxPopover } from './components/overlays/VxPopover.vue'
@@ -72,6 +73,10 @@ export { default as VxNoThumbnail } from './components/media/VxNoThumbnail.vue'
 export { default as VxStarfield } from './components/media/VxStarfield.vue'
 export { default as VxPosters } from './components/media/VxPosters.vue'
 export { default as VxChapterBar } from './components/media/VxChapterBar.vue'
+
+// Likes and comments (their client is `@vex/ui/social`)
+export { default as VxLikeButton } from './components/social/VxLikeButton.vue'
+export { default as VxComments } from './components/social/VxComments.vue'
 
 // Composables
 export { useToast, type Toast, type ToastKind } from './composables/useToast'
