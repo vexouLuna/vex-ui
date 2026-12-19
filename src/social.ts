@@ -19,6 +19,8 @@ export interface ItemSocial extends LikeState {
 
 export interface SocialComment extends LikeState {
   id: number
+  /** What it's on, by the site's name for it. */
+  item: string
   user: AuthUser
   /** Plain text. */
   body: string
@@ -40,7 +42,8 @@ export interface Social {
   like(item: string, on: boolean): Promise<LikeState>
   /** Every item the user, or this browser, liked; newest first. */
   myLikes(signal?: AbortSignal): Promise<string[]>
-  comments(item: string, cursor?: string | null, signal?: AbortSignal): Promise<CommentsPage>
+  /** One item's comments, or with null the whole site's. Newest first. */
+  comments(item: string | null, cursor?: string | null, signal?: AbortSignal): Promise<CommentsPage>
   comment(item: string, body: string): Promise<SocialComment>
   likeComment(id: number, on: boolean): Promise<LikeState>
   deleteComment(id: number): Promise<void>
@@ -66,12 +69,14 @@ const MESSAGES: Record<string, string> = {
   signed_out: 'You were signed out. Sign in and try again.',
   csrf: 'Your sign-in changed. Reload the page and try again.',
   forbidden: "You can't do that.",
+  comments_blocked: "You can't comment on this site.",
   not_found: "That isn't there any more.",
   invalid: "That comment can't be posted as it is.",
 }
 
 interface CommentWire {
   id: number
+  item: string
   user: { id: string; login: string; display_name: string; avatar: string | null; color: string | null }
   body: string
   created_at: string
@@ -82,6 +87,7 @@ interface CommentWire {
 
 const toComment = (c: CommentWire): SocialComment => ({
   id: c.id,
+  item: c.item,
   user: { id: c.user.id, login: c.user.login, displayName: c.user.display_name || c.user.login, avatar: c.user.avatar, color: c.user.color },
   body: c.body,
   createdAt: c.created_at,
@@ -154,7 +160,7 @@ export function createSocial(account: Account, site: string): Social {
       return found
     },
     async comments(item, cursor, signal) {
-      const page = await read<{ items: CommentWire[]; next_cursor: string | null }>(withCursor(at('comments', item), cursor, 50), signal)
+      const page = await read<{ items: CommentWire[]; next_cursor: string | null }>(withCursor(at('comments', item ?? undefined), cursor, 50), signal)
       return { items: page.items.map(toComment), cursor: page.next_cursor }
     },
     comment: async (item, body) => toComment(await (await write(at('comments', item), 'POST', { body })).json()),
