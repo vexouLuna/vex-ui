@@ -10,6 +10,11 @@
   --vx-heading-to: color-mix(in srgb, var(--vx-accent) 35%, #fff);
 }
 
+/* The accent outside any site shell. Each site's own comes from its entry in src/sites.ts (--vx-accent-<id>, switched
+   by data-site). No specificity, so on <html data-site> the site's accent wins whichever stylesheet loads last, and
+   overlays teleported to <body> inherit it. */
+:where(:root) { --vx-accent: var(--vx-info); }
+
 :root {
   /* Colour */
   --vx-bg: #000;
@@ -29,13 +34,11 @@
      white on this pastel red is about 2.6:1 and dark is about 8:1. */
   --vx-on-bad: var(--vx-bg);
   --vx-ring: #fff;
-  /* Each site's accent comes from its entry in src/sites.ts (--vx-accent-<id>, switched by data-site); this is the
-     accent outside any site shell. --vx-info is the pale star blue for neutral highlights. */
+  /* The pale star blue for neutral highlights. */
   --vx-info: #d5e0ff;
   /* Pink for something altered or out of the ordinary, outside the status scale (doomtp's operators in command text).
      About 8.7:1 on --vx-bg, 7.6:1 on --vx-surface-2. */
   --vx-corruption: #ff7ab2;
-  --vx-accent: var(--vx-info);
 
   /* Glass panels and overlays */
   /* Clear glass, picked in the lab's /design/glass (column G: tint 15, line 14, edge 13, sheen 4, rim 10, streak 4):

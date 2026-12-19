@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import VxLockup from '../src/components/chrome/VxLockup.vue'
 import { SITES, ensureSiteAccents, siteAccentCss, siteInfo, switcherSites, type SiteInfo } from '../src/sites'
 
@@ -46,5 +47,39 @@ describe('the site list', () => {
     expect(keeki.repo).toBeUndefined()
     expect(switcherSites('root').map((s) => s.id)).toContain('keekivods')
     expect(siteAccentCss()).toContain(`--vx-accent-keekivods: ${keeki.accent};`)
+  })
+})
+
+describe('the accent on <html>, which teleported overlays inherit', () => {
+  const root = document.documentElement
+  const tokens = readFileSync('src/styles/tokens.css', 'utf8')
+  const addCss = (css: string) => {
+    const style = document.createElement('style')
+    style.textContent = css
+    document.head.append(style)
+  }
+  const accent = () => getComputedStyle(root).getPropertyValue('--vx-accent')
+
+  afterEach(() => {
+    document.head.replaceChildren()
+    delete root.dataset.site
+  })
+
+  it("is the site's, though tokens.css loads after the generated rules", () => {
+    ensureSiteAccents()
+    addCss(tokens)
+    expect(accent()).toBe(siteInfo('root').accent) // no data-site: the default, --vx-info
+    for (const s of SITES) {
+      root.dataset.site = s.id
+      expect(accent()).toBe(s.accent)
+    }
+  })
+
+  it.each([':root', "[data-site='cats']"])("can be overridden by a site's own %s", (selector) => {
+    ensureSiteAccents()
+    addCss(tokens)
+    addCss(`${selector} { --vx-accent: #123456; }`)
+    root.dataset.site = 'cats'
+    expect(accent()).toBe('#123456')
   })
 })
