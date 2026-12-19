@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { VxAccountMenu, VxButton, VxMenuItem, VxMenuLabel, VxSiteShell, useToast } from '../../src'
+import { VxAccountMenu, VxButton, VxDialog, VxMenuItem, VxMenuLabel, VxSiteShell, useToast } from '../../src'
 import type { AccountUser, SiteId } from '../../src'
 
-const state = reactive({ site: 'vods' as SiteId, signedIn: false })
+const state = reactive({ site: 'vods' as SiteId, signedIn: false, dialog: false })
 const user: AccountUser = { name: 'vexouluna', color: '#9146FF' }
 const { show } = useToast()
 const nav = [
@@ -32,9 +32,14 @@ const nav = [
         <h1 class="vx-display" style="font-size: 32px">Past broadcasts</h1>
         <p class="vx-muted">Header is 48px signed in and out. Narrow the preview below 700px: the nav moves to its own row.</p>
         <VxButton @click="show('Link copied')">Show a toast</VxButton>
+        <VxButton @click="state.dialog = true">Open a dialog</VxButton>
+        <VxDialog v-model:open="state.dialog" title="Site accent">
+          Teleported to the body, so its accent comes from the html element.
+          <template #actions><VxButton variant="primary" @click="state.dialog = false">Done</VxButton></template>
+        </VxDialog>
       </VxSiteShell>
       <template #controls>
-        <HstSelect v-model="state.site" title="Site" :options="['root', 'vods', 'dtp']" />
+        <HstSelect v-model="state.site" title="Site" :options="['root', 'vods', 'dtp', 'status', 'cats']" />
         <HstCheckbox v-model="state.signedIn" title="Signed in" />
       </template>
     </Variant>
