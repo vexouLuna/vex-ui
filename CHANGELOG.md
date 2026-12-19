@@ -1,5 +1,12 @@
 # @vex/ui
 
+## 0.40.0
+
+### Minor Changes
+
+- 513c5e2: The cat pictures (felons.vexoul.net) are in the site switcher.
+- 513c5e2: `VxComments` without `item` lists a whole site's comments for moderators, with an `#actions` slot on each; comments say what they're on (`item`). Someone a site blocked from commenting is told so.
+
 ## 0.39.1
 
 ### Patch Changes
