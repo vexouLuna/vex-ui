@@ -34,8 +34,9 @@ function scan() {
   const used = new Set<string>()
   for (const h of heads) {
     if (!h.id) {
-      let id = slug(h.textContent ?? '')
-      for (let n = 2; used.has(id) || document.getElementById(id); n++) id = `${slug(h.textContent ?? '')}-${n}`
+      const base = slug(h.textContent ?? '')
+      let id = base
+      for (let n = 2; used.has(id) || document.getElementById(id); n++) id = `${base}-${n}`
       h.id = id
     }
     used.add(h.id)
@@ -46,7 +47,7 @@ function scan() {
     () => {
       // The last heading that has scrolled above 30% of the viewport is the one being read.
       const line = window.innerHeight * 0.3
-      active.value = [...heads].reverse().find((h) => h.getBoundingClientRect().top <= line)?.id ?? heads[0]?.id ?? ''
+      active.value = heads.findLast((h) => h.getBoundingClientRect().top <= line)?.id ?? heads[0]?.id ?? ''
     },
     { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] },
   )

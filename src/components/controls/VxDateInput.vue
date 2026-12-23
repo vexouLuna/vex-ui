@@ -6,7 +6,8 @@
 // `datetime-local`. Picking a day keeps the time; with `time`, the field then selects the time to type over.
 // `seconds` (with `time`) adds seconds: `YYYY-MM-DD HH:mm:ss`, value `2026-10-23T14:05:09` (`datetime-local` step 1).
 // Attributes (aria-label, id, @blur, ...) go to the text input; class and style stay on the wrapper.
-import { computed, nextTick, ref, useAttrs, watch, watchPostEffect, type StyleValue } from 'vue'
+import { computed, nextTick, ref, watch, watchPostEffect, type StyleValue } from 'vue'
+import { useInputAttrs } from '../../composables/useInputAttrs'
 import { isoDate, monthGrid, parseDate, showDate } from '../../utils/date'
 import VxPopover from '../overlays/VxPopover.vue'
 
@@ -30,11 +31,7 @@ const props = withDefaults(
 const model = defineModel<string>({ default: '' })
 /** True while the text isn't a usable date (the model then still holds the last good one). */
 const emit = defineEmits<{ 'invalid-change': [invalid: boolean] }>()
-const attrs = useAttrs()
-const inputAttrs = computed(() => {
-  const { class: _class, style: _style, ...rest } = attrs
-  return rest
-})
+const { attrs, inputAttrs } = useInputAttrs()
 
 const text = ref(showDate(model.value))
 const bad = ref(false)

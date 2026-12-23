@@ -127,9 +127,11 @@ function luminance([r, g, b]: readonly number[]): number {
   return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!)
 }
 
+const contrast = (rgb: readonly number[]) => (luminance(rgb) + 0.05) / 0.05
+
 /** Contrast ratio of a colour against black. */
 export function contrastOnBlack(hex: string): number {
-  return (luminance(hexToRgb(hex)) + 0.05) / 0.05
+  return contrast(hexToRgb(hex))
 }
 
 const readable = new Map<string, string>()
@@ -140,7 +142,7 @@ export function readableOnBlack(hex: string): string {
   const known = readable.get(hex)
   if (known) return known
   let rgb: number[] = hexToRgb(hex)
-  for (let i = 0; i < 20 && (luminance(rgb) + 0.05) / 0.05 < 4.5; i++) {
+  for (let i = 0; i < 20 && contrast(rgb) < 4.5; i++) {
     rgb = rgb.map((c) => Math.round(c + (255 - c) * 0.12))
   }
   const out = `rgb(${rgb.join(' ')})`

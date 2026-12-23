@@ -83,11 +83,10 @@ function close() {
 const toggle = () => (open.value ? close() : show())
 
 // Follow the trigger while anything scrolls or the window resizes (only while open).
-const follow = () => reposition()
 function listen(on: boolean) {
   const method = on ? 'addEventListener' : 'removeEventListener'
-  window[method]('scroll', follow, { capture: true, passive: true } as AddEventListenerOptions)
-  window[method]('resize', follow)
+  window[method]('scroll', reposition, { capture: true, passive: true } as AddEventListenerOptions)
+  window[method]('resize', reposition)
 }
 watch(open, listen)
 onScopeDispose(() => listen(false))

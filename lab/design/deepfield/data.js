@@ -51,7 +51,7 @@ export const chat = Array.from({ length: 40 }, (_, i) => {
 
 // ---- Twitch chat colours (v2 lab) ----
 // What each chatter picked in Twitch (IRC/EventSub `color`); null = never picked one.
-export const twitchColors = {
+const twitchColors = {
   doomguy_: '#FF0000',
   viewer_one: '#1E90FF',
   mod_person: '#00FF7F',

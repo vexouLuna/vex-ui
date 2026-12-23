@@ -82,7 +82,6 @@ const resumeAt = { 0: [0.2, '1:02:44'], 3: [0.37, '4:11:27'] }
   border-radius: 0 0 var(--radius) var(--radius); overflow: hidden;
 }
 .chapters span { flex-basis: 0; }
-.p-fan .chapters { left: 0; }
 .body { display: flex; gap: 10px; align-items: flex-start; }
 .text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .title { color: var(--ink); font-weight: 600; line-height: 1.35; }

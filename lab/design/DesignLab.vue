@@ -28,7 +28,6 @@ const swatches = ['bg', 'surface', 'surface-2', 'line', 'muted', 'ink', 'accent-
 
 let fontLink
 onMounted(() => {
-  document.body.classList.add('lab-body')
   fontLink = document.createElement('link')
   fontLink.rel = 'stylesheet'
   fontLink.href =
@@ -36,7 +35,6 @@ onMounted(() => {
   document.head.appendChild(fontLink)
 })
 onUnmounted(() => {
-  document.body.classList.remove('lab-body')
   fontLink?.remove()
 })
 </script>
@@ -103,15 +101,6 @@ onUnmounted(() => {
     </section>
   </div>
 </template>
-
-<style>
-body.lab-body {
-  display: block;
-  background: #151517;
-  padding: 0;
-}
-body.lab-body #app { width: 100%; }
-</style>
 
 <style scoped>
 .lab {

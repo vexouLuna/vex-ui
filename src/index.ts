@@ -78,39 +78,17 @@ export { default as VxChapterBar } from './components/media/VxChapterBar.vue'
 export { default as VxLikeButton } from './components/social/VxLikeButton.vue'
 export { default as VxComments } from './components/social/VxComments.vue'
 
-// Composables
-export { useToast, type Toast, type ToastKind } from './composables/useToast'
+// Composables and utils that need no component: everything `@vex/ui/utils` has
+export * from './utils'
 export { useSite, provideSite, SITE_KEY } from './composables/useSite'
 export { useBuild, VxBuild, BUILD_KEY, type BuildInfo } from './composables/useBuild'
-export { useDismiss } from './composables/useClickOutside'
-export { useResource, type Resource, type ResourceOptions } from './composables/useResource'
-export { usePoll } from './composables/usePoll'
-export { useNow } from './composables/useNow'
 
-// Utils
-export {
-  dominantHue,
-  gameColor,
-  gameHue,
-  gamePalette,
-  hasGameHue,
-  initials,
-  setGameHue,
-  twitchColor,
-  readableOnBlack,
-  contrastOnBlack,
-  TWITCH_DEFAULT_COLORS,
-} from './utils/color'
-export { learnGameColors, sampleHue } from './utils/artColor'
-export { clamp, decimalsOf, stepValue, type StepOptions } from './utils/number'
+// More utils
 export { pageRange, type PageItem } from './utils/pagination'
-export { clampX, place, type PlaceInput, type Placement, type Rect } from './utils/place'
 export { mulberry32, hashString } from './utils/random'
 export { createNoise, type Noise2 } from './utils/perlin'
 export { generateStars, STARFIELD_DEFAULTS, SPECTRA, METEOR_GAPS, type StarfieldOptions, type Star, type Spectrum, type MeteorRate } from './utils/starfield'
 export { formatDuration, timeAgo } from './utils/time'
-export { isoDate, isoDateTime, monthGrid, parseDate, showDate } from './utils/date'
-export { syncDocumentTitle, type TitleRouter } from './utils/title'
 export { VX_ICONS, type VxIconName } from './utils/icons'
 
 // Types

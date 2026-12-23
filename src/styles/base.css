@@ -44,12 +44,12 @@ html[data-site], html[data-site] > body { margin: 0; background: var(--vx-bg); }
   font-weight: 500;
   line-height: 1.15;
   margin: 0;
+  padding-bottom: 0.08em; /* the clipped gradient cuts descenders otherwise */
   background-image: linear-gradient(90deg, var(--vx-heading-from), var(--vx-heading-to) 70%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.vx-display { padding-bottom: 0.08em; /* the clipped gradient cuts descenders otherwise */ }
 /* Inside a page: a section heading is bigger, set off by a rule above it, and a sub-heading wears the accent, so
    scrolling past one is easy to see. Headings carry an id for links; the clearance keeps them below the header. */
 .vx-main :is(h2, h3)[id], .vx-main h2.vx-display { scroll-margin-top: 64px; }

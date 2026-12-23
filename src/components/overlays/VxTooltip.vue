@@ -35,9 +35,9 @@ function listen(on: boolean) {
   const method = on ? 'addEventListener' : 'removeEventListener'
   window[method]('scroll', hide, { capture: true, passive: true } as AddEventListenerOptions)
 }
-watch(shown, listen)
 // The wrapper span can't take focus, so the focused trigger (the slot's first element) carries the link to the bubble.
 watch(shown, (on) => {
+  listen(on)
   const trigger = root.value?.firstElementChild
   if (on) trigger?.setAttribute('aria-describedby', id)
   else trigger?.removeAttribute('aria-describedby')

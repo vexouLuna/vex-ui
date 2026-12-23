@@ -27,7 +27,7 @@ JOINERS = [0x200D, 0xFE0F, 0x20E3] + list(range(0x1F3FB, 0x1F400)) + list(range(
 
 presentation = set()
 for line in open('emoji-data.txt', encoding='utf-8'):
-    m = re.match(r'([0-9A-F]+)(?:\.\.([0-9A-F]+))?\s*;\s*Emoji_Presentation\b', line)
+    m = re.match(r'([0-9A-F]+)(?:\.\.([0-9A-F]+))?\s*;\s*(?:Emoji_Presentation|Emoji_Modifier_Base)\b', line)
     if m:
         a = int(m.group(1), 16)
         b = int(m.group(2) or m.group(1), 16)
@@ -38,10 +38,6 @@ for line in open('emoji-data.txt', encoding='utf-8'):
 for line in open('emoji-zwj-sequences.txt', encoding='utf-8'):
     if not line.startswith('#') and 'RGI_Emoji_ZWJ_Sequence' in line:
         presentation.update(int(h, 16) for h in line.split(';')[0].split())
-for line in open('emoji-data.txt', encoding='utf-8'):
-    m = re.match(r'([0-9A-F]+)(?:\.\.([0-9A-F]+))?\s*;\s*Emoji_Modifier_Base', line)
-    if m:
-        presentation.update(range(int(m.group(1), 16), int(m.group(2) or m.group(1), 16) + 1))
 
 cmap = set(TTFont(SRC).getBestCmap())
 full = sorted(c for c in cmap if c > 0x7F and (c in presentation or c in EMOJI_ANYWAY or c in JOINERS))

@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { VxAccountMenu, VxButton, VxDialog, VxMenuItem, VxMenuLabel, VxSiteShell, useToast } from '../../src'
+import { VxAccountMenu, VxButton, VxDialog, VxMenuItem, VxMenuLabel, VxSiteShell, useToast, SITES } from '../../src'
 import type { AccountUser, SiteId } from '../../src'
 
 const state = reactive({ site: 'vods' as SiteId, signedIn: false, dialog: false })
 const user: AccountUser = { name: 'vexouluna', color: '#9146FF' }
 const { show } = useToast()
+const siteIds = SITES.filter((s) => !('external' in s)).map((s) => s.id)
 const nav = [
   { label: 'VODs', href: '#', current: true },
   { label: 'Games', href: '#' },
@@ -39,7 +40,7 @@ const nav = [
         </VxDialog>
       </VxSiteShell>
       <template #controls>
-        <HstSelect v-model="state.site" title="Site" :options="['root', 'vods', 'dtp', 'status', 'cats']" />
+        <HstSelect v-model="state.site" title="Site" :options="siteIds" />
         <HstCheckbox v-model="state.signedIn" title="Signed in" />
       </template>
     </Variant>

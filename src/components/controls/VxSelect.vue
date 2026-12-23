@@ -3,6 +3,7 @@
 // Keyboard: a select-only combobox (WAI-ARIA APG). Focus stays on the trigger; arrows, Home/End and typing move the
 // highlighted option (aria-activedescendant), Enter or Space picks it, Escape closes.
 import { computed, nextTick, ref, useId } from 'vue'
+import { clamp } from '../../utils/number'
 import type { Option } from '../../types'
 import VxMenuItem from '../overlays/VxMenuItem.vue'
 import VxPopover from '../overlays/VxPopover.vue'
@@ -59,7 +60,7 @@ function moveBy(step: number) {
   const list = enabled.value
   if (!list.length) return
   const at = list.indexOf(active.value)
-  const next = at < 0 ? (step > 0 ? 0 : list.length - 1) : Math.min(list.length - 1, Math.max(0, at + step))
+  const next = at < 0 ? (step > 0 ? 0 : list.length - 1) : clamp(at + step, 0, list.length - 1)
   highlight(list[next]!)
 }
 
@@ -75,6 +76,9 @@ function typeAhead(ch: string) {
   if (hit !== undefined) highlight(hit)
 }
 
+const first = () => highlight(enabled.value[0] ?? -1)
+const last = () => highlight(enabled.value.at(-1) ?? -1)
+
 async function onKey(e: KeyboardEvent) {
   const open = isOpen.value
   const key = e.key
@@ -88,9 +92,8 @@ async function onKey(e: KeyboardEvent) {
     if (['ArrowDown', 'ArrowUp', 'Enter', ' ', 'Home', 'End'].includes(key)) {
       e.preventDefault()
       await pop.value?.open()
-      const list = enabled.value
-      if (key === 'Home') highlight(list[0] ?? -1)
-      else if (key === 'End' || (key === 'ArrowUp' && !current.value)) highlight(list.at(-1) ?? -1)
+      if (key === 'Home') first()
+      else if (key === 'End' || (key === 'ArrowUp' && !current.value)) last()
     }
     return
   }
@@ -100,8 +103,8 @@ async function onKey(e: KeyboardEvent) {
     ArrowUp: () => moveBy(-1),
     PageDown: () => moveBy(page),
     PageUp: () => moveBy(-page),
-    Home: () => highlight(enabled.value[0] ?? -1),
-    End: () => highlight(enabled.value.at(-1) ?? -1),
+    Home: first,
+    End: last,
   }
   if (moves[key]) {
     e.preventDefault()

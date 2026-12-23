@@ -4,7 +4,7 @@
 // home page (where "home" goes nowhere) the whole button opens it. Other sites open in a new tab; the ↗ still marks
 // the off-network ones (the shop).
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
-import { siteInfo, switcherSites } from '../../sites'
+import { accentClass, siteInfo, switcherSites } from '../../sites'
 import type { SiteId } from '../../types'
 import VxPopover from '../overlays/VxPopover.vue'
 import VxMenuItem from '../overlays/VxMenuItem.vue'
@@ -86,7 +86,7 @@ const linksHome = computed(() => props.brand && strip(path.value) !== strip(prop
         @click="close"
       >
         <template #lead
-          ><span class="vx-dotmark" :class="s.accent ? `vx-accent-${s.id}` : 'vx-accent-muted'"></span
+          ><span class="vx-dotmark" :class="accentClass(s)"></span
         ></template>
         <span class="vx-site-item-text">
           <span><VxLockup :site="s.id" net /><span v-if="s.external" class="vx-muted"> ↗</span></span>

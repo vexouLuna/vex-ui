@@ -1,7 +1,8 @@
 <script setup>
 // Popover / dropdown used for every menu in v4. Opens towards whichever side of its site has more room and
 // caps its height to that room, so long lists scroll instead of running off-screen (the mobile chapter bug).
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, ref } from 'vue'
+import { useDismiss } from '../../../src/composables/useClickOutside'
 
 const props = defineProps({
   prefer: { type: String, default: 'down' }, // up | down
@@ -38,19 +39,7 @@ async function toggle() {
   }
 }
 const close = () => (open.value = false)
-const outside = (e) => {
-  if (open.value && root.value && !root.value.contains(e.target)) close()
-}
-const esc = (e) => e.key === 'Escape' && close()
-onMounted(() => {
-  document.addEventListener('pointerdown', outside)
-  document.addEventListener('keydown', esc)
-})
-onUnmounted(() => {
-  document.removeEventListener('pointerdown', outside)
-  document.removeEventListener('keydown', esc)
-})
-defineExpose({ close })
+useDismiss(root, () => open.value, close)
 </script>
 
 <template>

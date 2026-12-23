@@ -54,9 +54,14 @@ const matches = computed(() => {
   const q = text.value.trim().toLowerCase()
   const free = props.options.filter((o) => !taken.value.has(o.value))
   if (!q) return free
-  const hay = (o: TagOption) => [o.value, o.label ?? ''].map((s) => s.toLowerCase())
-  const prefix = free.filter((o) => hay(o).some((s) => s.startsWith(q)))
-  const rest = free.filter((o) => !prefix.includes(o) && hay(o).some((s) => s.includes(q)))
+  // Prefix hits first, then the other substring hits.
+  const prefix: TagOption[] = []
+  const rest: TagOption[] = []
+  for (const o of free) {
+    const hay = [o.value, o.label ?? ''].map((s) => s.toLowerCase())
+    if (hay.some((s) => s.startsWith(q))) prefix.push(o)
+    else if (hay.some((s) => s.includes(q))) rest.push(o)
+  }
   return [...prefix, ...rest]
 })
 const expanded = computed(() => open.value && !full.value && matches.value.length > 0)
@@ -97,8 +102,12 @@ function add(...raws: string[]) {
   if (refused < 0) error.value = ''
   return refused
 }
+// Adds what was typed or picked, clearing the text unless it was refused.
+function commit(raw: string) {
+  if (add(raw) < 0) text.value = ''
+}
 function pick(o: TagOption) {
-  if (add(o.value) < 0) text.value = ''
+  commit(o.value)
   input.value?.focus()
 }
 function remove(i: number) {
@@ -143,13 +152,13 @@ function onKey(e: KeyboardEvent) {
         pick(matches.value[active.value])
       } else if (e.key === 'Enter' && props.allowNew && text.value.trim()) {
         e.preventDefault()
-        if (add(text.value) < 0) text.value = ''
+        commit(text.value)
       } else if (e.key === 'Tab') open.value = false
       break
     case ',':
       if (props.allowNew && props.commaSplits) {
         e.preventDefault()
-        if (add(text.value) < 0) text.value = ''
+        commit(text.value)
       }
       break
     case 'Escape':

@@ -200,7 +200,8 @@ onUnmounted(() => {
   reduced?.removeEventListener('change', restart)
   host?.removeEventListener('pointermove', onMove)
 })
-watch(() => [props.seed, JSON.stringify(opts.value)], restart)
+// Two sources, so equal options (an inline `:options` on a parent re-render) don't rebuild the sky.
+watch([() => props.seed, () => JSON.stringify(opts.value)], restart)
 </script>
 
 <template>

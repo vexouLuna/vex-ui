@@ -2,7 +2,9 @@
 // Text input at control height, with an optional leading icon and a clear button. Attributes and listeners go to the
 // <input> (aria-*, min, @blur, ...); class and style stay on the wrapper. It fills its container's width unless
 // `width` sets one; `grow` makes it share a flex row instead (growing from `width`, up to `maxWidth`).
-import { computed, ref, useAttrs, type StyleValue } from 'vue'
+import { computed, ref, type StyleValue } from 'vue'
+import { useInputAttrs } from '../../composables/useInputAttrs'
+import { cssLength } from '../../utils/css'
 
 defineOptions({ inheritAttrs: false })
 
@@ -25,17 +27,12 @@ const props = withDefaults(
   { type: 'text', invalid: false, clearable: false, disabled: false, mono: false, grow: false },
 )
 const model = defineModel<string | number>({ default: '' })
-const attrs = useAttrs()
-const len = (v: number | string | undefined) => (typeof v === 'number' ? `${v}px` : v)
 const sizeStyle = computed(() => ({
-  width: props.grow ? 'auto' : len(props.width),
-  flex: props.grow ? `1 1 ${len(props.width) ?? '0'}` : props.width != null ? 'none' : undefined,
-  maxWidth: len(props.maxWidth),
+  width: props.grow ? 'auto' : cssLength(props.width),
+  flex: props.grow ? `1 1 ${cssLength(props.width) ?? '0'}` : props.width != null ? 'none' : undefined,
+  maxWidth: cssLength(props.maxWidth),
 }))
-const inputAttrs = computed(() => {
-  const { class: _class, style: _style, ...rest } = attrs
-  return rest
-})
+const { attrs, inputAttrs } = useInputAttrs()
 const el = ref<HTMLInputElement | null>(null)
 defineExpose({ focus: () => el.value?.focus() })
 
