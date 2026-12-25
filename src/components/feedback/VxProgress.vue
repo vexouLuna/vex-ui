@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { clamp } from '../../utils/number'
 
 const props = withDefaults(defineProps<{ value: number; max?: number; label?: string }>(), { max: 100 })
-const pct = computed(() => Math.min(100, Math.max(0, (props.value / props.max) * 100)))
+const pct = computed(() => clamp((props.value / props.max) * 100, 0, 100))
 </script>
 
 <template>

@@ -6,6 +6,7 @@
 // `selectable` makes the ticks buttons and `v-model:selected` the chosen one's index, so a page can show that
 // check in full; touch screens never see a hover, so anything more than the label belongs there.
 import { computed, nextTick, ref } from 'vue'
+import { clamp } from '../../utils/number'
 import type { UptimeTick } from '../../types'
 import { clampX } from '../../utils/place'
 
@@ -56,7 +57,7 @@ function onKey(e: KeyboardEvent, i: number) {
   const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: last }[e.key]
   if (to === undefined) return
   e.preventDefault()
-  const next = Math.min(last, Math.max(0, to))
+  const next = clamp(to, 0, last)
   selected.value = next
   root.value?.querySelectorAll<HTMLElement>('.vx-uptime-tick:not(.is-pad)')[next]?.focus()
 }

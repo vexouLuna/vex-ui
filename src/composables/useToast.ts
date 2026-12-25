@@ -47,15 +47,9 @@ function resume(id: number) {
 function show(message: string, opts: { kind?: ToastKind; duration?: number } = {}): number {
   const id = nextId++
   const kind = opts.kind ?? 'ok'
-  let list = [...toasts.value]
-  if (list.length >= MAX) {
-    // Make room by dropping the oldest non-error toast, so a burst of confirmations can't push out an unread error.
-    const i = list.findIndex((x) => x.kind !== 'error')
-    const [gone] = list.splice(i < 0 ? 0 : i, 1)
-    dismiss(gone!.id)
-    list = list.filter((x) => x.id !== gone!.id)
-  }
-  toasts.value = [...list, { id, message, kind }]
+  // Make room by dropping the oldest non-error toast, so a burst of confirmations can't push out an unread error.
+  if (toasts.value.length >= MAX) dismiss((toasts.value.find((x) => x.kind !== 'error') ?? toasts.value[0]!).id)
+  toasts.value = [...toasts.value, { id, message, kind }]
   timers.set(id, { left: opts.duration ?? DURATION[kind], since: 0 })
   start(id)
   return id

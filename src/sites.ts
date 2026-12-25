@@ -48,6 +48,9 @@ const ALL: readonly NetworkSite[] = SITES
 const byId = new Map(ALL.map((s) => [s.id, s]))
 export const siteInfo = (id: NetworkSiteId): NetworkSite => byId.get(id)!
 
+/** The text colour class for a site's name or dot (muted for one with no accent). */
+export const accentClass = (s: NetworkSite) => (s.accent ? `vx-accent-${s.id}` : 'vx-accent-muted')
+
 /** The entries a switcher lists: everything not hidden, plus the current site even when it is. */
 export const switcherSites = (current?: string): NetworkSite[] => ALL.filter((s) => !s.hidden || s.id === current)
 

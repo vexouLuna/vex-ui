@@ -2,6 +2,7 @@
 // Canvas take on stars_bg.js: same spectral classes and perlin clustering, but seeded, sized to its
 // container, one canvas instead of hundreds of divs, and with optional band / drift / parallax / meteors.
 import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { hashString, mulberry32 } from '../../../src/utils/random'
 import noisejs from 'noisejs/index.js'
 
 const props = defineProps({
@@ -27,19 +28,6 @@ let meteors = [], nextMeteor = 2
 let ro, io
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-function mulberry32(a) {
-  return () => {
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-function hash(s) {
-  let x = 2166136261
-  for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619)
-  return x >>> 0
-}
 
 // Milky-way band: a diagonal line across the first screenful
 function bandDist(x, y) {
@@ -51,7 +39,7 @@ function bandDist(x, y) {
 
 function build() {
   const o = props.opts
-  const rnd = mulberry32(hash(props.seed))
+  const rnd = mulberry32(hashString(props.seed))
   const noise = new noisejs.Noise(rnd())
   const spectrum = SPECTRA[o.spectrum] || SPECTRA.classic
   const bandW = Math.min(w, 900) * 0.16

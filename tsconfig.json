@@ -10,8 +10,7 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "types": ["vite/client"],
-    "paths": { "@vex/ui": ["./src/index.ts"] }
+    "types": ["vite/client"]
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "stories/**/*.ts", "stories/**/*.vue", "tests/**/*.ts", "vite.config.ts", "histoire.config.ts"]
 }

@@ -14,7 +14,8 @@ const account = useAccount()
     :user="account.menuUser.value"
     :disabled="!account.enabled"
     :checking="account.enabled && !account.ready.value"
-    v-bind="{ ...(note === undefined ? {} : { note }), ...(profileHref === undefined ? {} : { profileHref }) }"
+    :note="note"
+    :profile-href="profileHref"
     @sign-in="account.signIn()"
     @sign-out="account.signOut({ everywhere: true })"
   >

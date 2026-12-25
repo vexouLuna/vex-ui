@@ -54,7 +54,6 @@ watch(
 
 let fontLink
 onMounted(() => {
-  document.body.classList.add('lab-body')
   fontLink = document.createElement('link')
   fontLink.rel = 'stylesheet'
   fontLink.href =
@@ -62,7 +61,6 @@ onMounted(() => {
   document.head.appendChild(fontLink)
 })
 onUnmounted(() => {
-  document.body.classList.remove('lab-body')
   fontLink?.remove()
 })
 </script>
@@ -147,11 +145,6 @@ onUnmounted(() => {
     </section>
   </div>
 </template>
-
-<style>
-body.lab-body { display: block; background: #151517; padding: 0; }
-body.lab-body #app { width: 100%; }
-</style>
 
 <style scoped>
 .lab { color: #e8e8ea; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.5; min-height: 100vh; }

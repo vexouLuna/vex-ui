@@ -11,9 +11,6 @@ export default defineConfig(({ mode }) => ({
   // Left for the site's own build to fill in: a library build would replace it with this repo's (empty) env.
   // Only there: under Histoire it rewrites Histoire's own bundled code and blanks every story.
   define: mode === 'lib' ? { 'import.meta.env.VITE_AUTH_BASE': 'import.meta.env.VITE_AUTH_BASE' } : {},
-  resolve: {
-    alias: { '@vex/ui': fileURLToPath(new URL('./src/index.ts', import.meta.url)) },
-  },
   build: {
     lib: {
       entry: {

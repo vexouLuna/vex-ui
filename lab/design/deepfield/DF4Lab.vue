@@ -73,7 +73,6 @@ watch(
 
 let fontLink
 onMounted(() => {
-  document.body.classList.add('lab-body')
   fontLink = document.createElement('link')
   fontLink.rel = 'stylesheet'
   fontLink.href =
@@ -81,7 +80,6 @@ onMounted(() => {
   document.head.appendChild(fontLink)
 })
 onUnmounted(() => {
-  document.body.classList.remove('lab-body')
   fontLink?.remove()
 })
 </script>
@@ -180,11 +178,6 @@ onUnmounted(() => {
   </div>
 </template>
 
-<style>
-body.lab-body { display: block; background: #151517; padding: 0; }
-body.lab-body #app { width: 100%; }
-</style>
-
 <style scoped>
 .lab { color: #e8e8ea; font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.5; min-height: 100vh; }
 .lab-bar {
@@ -202,7 +195,6 @@ body.lab-body #app { width: 100%; }
 .intro .explain { margin-top: 8px; padding-left: 10px; border-left: 2px solid #2c2c31; }
 .dirty { color: #ffb56c; }
 .intro code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #e8e8ea; }
-.new { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #0b0b0d; background: #d5e0ff; border-radius: 4px; padding: 0 5px; margin-right: 4px; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px 28px; }
 .group { display: flex; flex-direction: column; gap: 7px; }
 .group h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #8d8d96; font-weight: 600; margin-bottom: 2px; }
